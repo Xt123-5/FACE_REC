@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}驾考理论考场考生身份核验系统{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    {% if request.user.is_staff %}
+      <a class="navbar-brand" href="/dashboard/">驾考考场人脸核验</a>
+      <div class="navbar-nav me-auto">
+        <a class="nav-link" href="/dashboard/">统计看板</a>
+        <a class="nav-link" href="/sessions/">场次管理</a>
+        <a class="nav-link" href="/persons/">考生管理</a>
+        <a class="nav-link" href="/records/">核验与监测记录</a>
+        <a class="nav-link" href="/admin/">后台</a>
+      </div>
+      <span class="navbar-text me-2 small">管理端</span>
+    {% else %}
+      <a class="navbar-brand" href="/verify/">我的考试</a>
+      <div class="navbar-nav me-auto">
+        <a class="nav-link" href="/verify/">身份核验与在座监测</a>
+      </div>
+      <span class="navbar-text me-2 small">考生端</span>
+    {% endif %}
+    <span class="navbar-text me-3">{{ request.user.username }}</span>
+    <form method="post" action="/logout/" class="d-inline">
+      {% csrf_token %}
+      <button class="btn btn-outline-light btn-sm">注销</button>
+    </form>
+  </div>
+</nav>
+<main class="container py-4">
+  {% block content %}{% endblock %}
+</main>
+<div id="toast" class="toast-box"></div>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/common.js' %}"></script>
+{% block script %}{% endblock %}
+</body>
+</html>

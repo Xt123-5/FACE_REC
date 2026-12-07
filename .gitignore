@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env.local
+media/
+screenshots/.tmp/
+screenshots/.chrome-profile/
+.idea/
+_server.log
+_server.err

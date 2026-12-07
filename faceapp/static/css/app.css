@@ -1,0 +1,118 @@
+.camera-video {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #000;
+  border-radius: 8px;
+  display: block;
+}
+
+.result-image {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 6px;
+}
+
+/* ---------- 监控框舞台 ---------- */
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.roi-box {
+  position: absolute;
+  left: 15%;
+  top: 15%;
+  width: 70%;
+  height: 70%;
+  border: 2px dashed rgba(255, 255, 255, .85);
+  border-radius: 12px;
+  transition: border-color .2s, box-shadow .2s;
+  pointer-events: none;
+}
+
+.roi-idle { border-color: rgba(255, 255, 255, .85); }
+.roi-normal {
+  border-color: #2fd07a;
+  border-style: solid;
+  box-shadow: 0 0 0 2px rgba(47, 208, 122, .25) inset;
+}
+.roi-warn {
+  border-color: #ffc107;
+  border-style: solid;
+  box-shadow: 0 0 0 2px rgba(255, 193, 7, .3) inset;
+}
+.roi-absent,
+.roi-danger {
+  border-color: #ff4d4f;
+  border-style: solid;
+  box-shadow: 0 0 0 2px rgba(255, 77, 79, .35) inset;
+}
+
+.roi-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .85);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+  pointer-events: none;
+}
+
+.absent-mask {
+  position: absolute;
+  left: 15%;
+  top: 15%;
+  width: 70%;
+  height: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(220, 53, 69, .28);
+  pointer-events: none;
+}
+
+.absent-text {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+}
+
+/* ---------- 通用 ---------- */
+.toast-box {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2000;
+  padding: 10px 16px;
+  max-width: 360px;
+  border-radius: 6px;
+  color: #fff;
+  background: #333;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all .2s;
+  pointer-events: none;
+}
+
+.toast-box.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-box.error { background: #dc3545; }
+.toast-box.success { background: #198754; }
+
+.record-thumb {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 4px;
+}

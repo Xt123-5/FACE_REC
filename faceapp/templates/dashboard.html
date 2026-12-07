@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}统计看板{% endblock %}
+
+{% block content %}
+<h5 class="mb-3">今日核验与监测概况</h5>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="card text-center shadow-sm"><div class="card-body">
+      <div class="text-muted small">今日核验次数</div>
+      <div class="fs-3 fw-bold" id="card-total">0</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card text-center shadow-sm"><div class="card-body">
+      <div class="text-muted small">核验通过</div>
+      <div class="fs-3 fw-bold text-success" id="card-success">0</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card text-center shadow-sm"><div class="card-body">
+      <div class="text-muted small">今日违规抓拍</div>
+      <div class="fs-3 fw-bold text-danger" id="card-violations">0</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card text-center shadow-sm"><div class="card-body">
+      <div class="text-muted small">累计自动终止</div>
+      <div class="fs-3 fw-bold text-warning" id="card-terminated">0</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-5">
+    <div class="card shadow-sm"><div class="card-body">
+      <h6>今日核验结果分布<span class="text-muted small ms-2" id="rate-tip"></span></h6>
+      <div id="pie" style="height: 320px;"></div>
+    </div></div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm"><div class="card-body">
+      <h6>近 7 天核验次数</h6>
+      <div id="bar" style="height: 320px;"></div>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card shadow-sm"><div class="card-body">
+      <h6>今日监测状态分布</h6>
+      <div id="monitor-pie" style="height: 300px;"></div>
+    </div></div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-header">场次概览</div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr><th>场次</th><th>科目</th><th>考场</th><th>名单</th><th>已核验</th><th>已终止</th></tr>
+          </thead>
+          <tbody id="session-body">
+            <tr><td colspan="6" class="text-center text-muted py-3">暂无场次</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'vendor/echarts.min.js' %}"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

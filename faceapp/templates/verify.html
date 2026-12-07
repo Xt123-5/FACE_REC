@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}我的考试{% endblock %}
+
+{% block content %}
+{% if no_profile %}
+  <div class="alert alert-warning">
+    当前账号没有绑定考生档案，无法参加考试。请联系考场管理员。
+  </div>
+{% elif candidate is None %}
+  <div class="alert alert-warning">
+    您还没有被安排考试场次，请联系考场管理员。
+  </div>
+{% else %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h5 class="mb-1">{{ candidate.person.name }} · {{ candidate.person.code }}</h5>
+    <div class="text-muted small">
+      {{ session.name }} · {{ session.get_subject_display }} · {{ session.room }}
+    </div>
+  </div>
+  <span class="text-muted small">每 {{ monitor_interval }} 秒检测一次</span>
+</div>
+
+{% if candidate.status == "terminated" %}
+<div class="alert alert-danger">
+  本场考试已终止：{{ candidate.terminate_reason }}。请联系考场管理员处理。
+</div>
+{% elif candidate.status == "verified" %}
+<div class="alert alert-success py-2">
+  您已完成身份核验，打开摄像头后可直接开始监测。
+</div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div id="stage" class="stage">
+          <video id="video" class="camera-video" autoplay playsinline muted></video>
+          <div id="roi" class="roi-box"></div>
+          <div id="roi-hint" class="roi-hint">请将面部置于虚线框内</div>
+          <div id="absent-mask" class="absent-mask d-none">
+            <div class="absent-text">未检测到考生</div>
+          </div>
+        </div>
+        <canvas id="canvas" class="d-none"></canvas>
+        <div class="mt-3 d-flex flex-wrap gap-2">
+          <button id="btn-open" class="btn btn-primary">打开摄像头</button>
+          <button id="btn-close" class="btn btn-outline-secondary" disabled>关闭摄像头</button>
+          <button id="btn-verify" class="btn btn-success" disabled>核验身份</button>
+          <button id="btn-monitor" class="btn btn-outline-success" disabled>开始监测</button>
+        </div>
+        <p class="text-muted small mt-2 mb-0">
+          面部需完整落在虚线框内；每 {{ monitor_interval }} 秒自动检测一次，
+          累计离座满 {{ absent_limit }} 秒将自动终止本科目考试。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <span>核验结果</span>
+        <span id="session-badge" class="badge bg-primary">{{ session.get_subject_display }}</span>
+      </div>
+      <div class="card-body" id="result-box">
+        <p class="text-muted mb-0">打开摄像头，正对镜头后点击“核验身份”。</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>在座监测</span>
+        <span id="monitor-badge" class="badge bg-secondary">未开始</span>
+      </div>
+      <div class="card-body" id="monitor-box">
+        <p class="text-muted mb-0">核验通过后可开始监测。</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block script %}
+{% if candidate and not no_profile %}
+<script>
+  window.EXAM_CONFIG = {
+    interval: {{ monitor_interval }},
+    limit: {{ absent_limit }},
+    warn: {{ warn_seconds }},
+    roiMargin: {{ roi_margin }},
+    candidateId: {{ candidate.id }},
+    status: "{{ candidate.status }}",
+    absentSeconds: {{ candidate.absent_seconds }},
+    terminateReason: "{{ candidate.terminate_reason|escapejs }}"
+  };
+</script>
+<script src="{% static 'js/verify.js' %}"></script>
+{% endif %}
+{% endblock %}

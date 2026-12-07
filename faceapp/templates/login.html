@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>登录 - 驾考理论考场考生身份核验系统</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+</head>
+<body class="bg-light">
+<div class="container" style="max-width: 440px; margin-top: 10vh;">
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <h5 class="text-center mb-1">驾考理论考场考生身份核验系统</h5>
+      <p class="text-center text-muted small mb-4">科目一 / 科目四 · 考生身份核验与在座监测</p>
+      {% if form.errors %}
+        <div class="alert alert-danger py-2">用户名或密码错误</div>
+      {% endif %}
+      <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">用户名</label>
+          <input type="text" name="username" class="form-control" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">密码</label>
+          <input type="password" name="password" class="form-control" required>
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-primary w-100">登录</button>
+      </form>
+      <p class="text-center text-muted small mt-3 mb-0">
+        管理员 a / a<br>考生 P001 / 1
+      </p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
