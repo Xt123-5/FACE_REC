@@ -187,12 +187,6 @@ DB_PORT=3306
 .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
 
-或使用封装脚本（自动加载 `.env.local`）：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\_run.ps1
-```
-
 浏览器访问 <http://127.0.0.1:8000/login/>。
 
 > 摄像头必须在 `http://127.0.0.1:8000` 或 `http://localhost:8000` 下使用；直接双击 HTML（`file://`）无法调用摄像头。
@@ -256,7 +250,7 @@ powershell -ExecutionPolicy Bypass -File .\_run.ps1
 > 并会把 P001 的底库重录成 `photos/P001_2.jpg`；跑完想恢复演示数据，执行
 > `load_face.py P001 photos\P001.jpg` 再跑 `scripts/seed_demo.py`。
 
-当前结果：**93 项通过、0 项失败**，详见 `selftest.log`。覆盖：
+当前结果：**93 项通过、0 项失败**，重跑 `selftest.py` 可复现。覆盖：
 
 - 角色分流：管理员五个管理页 200、访问 `/verify/` 重定向回看板、考生四个管理页被拦回 `/verify/`、考生调 `/api/records/` 得 403
 - 本人核验：考生只能核验自己，拿别人的脸返回“不在本场名单（仅限本人核验）”；管理端调核验接口被拒
@@ -285,7 +279,7 @@ powershell -ExecutionPolicy Bypass -File .\_run.ps1
 .\.venv\Scripts\python.exe scripts\threshold_sweep.py
 ```
 
-样本：`experiments/known/` 12 张（P001/P002 各 3 张，P003–P005 各 2 张）；`experiments/unknown/` 8 张（U001–U005 + 3 张高相似未知脸）。结果见 `threshold_sweep.log`：
+样本：`experiments/known/` 12 张（P001/P002 各 3 张，P003–P005 各 2 张）；`experiments/unknown/` 8 张（U001–U005 + 3 张高相似未知脸）。实测结果：
 
 | 阈值 | FAR | FRR | 准确率 |
 | --- | --- | --- | --- |
@@ -379,11 +373,8 @@ FACE_REC/
 ├── media/                      # 运行时上传的人脸照、核验抓拍、监测抓拍
 ├── screenshots/                # 七张截图
 ├── selftest.py                 # 93 项全流程自测
-├── selftest.log
-├── threshold_sweep.log
 ├── requirements.txt
 ├── .env.local                  # 本地数据库配置（不提交）
-├── _run.ps1
 ├── README.md
 └── 需求实现说明.md
 ```
